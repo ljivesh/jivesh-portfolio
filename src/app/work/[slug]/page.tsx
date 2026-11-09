@@ -70,6 +70,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div>
           <p className="text-lg leading-8 text-muted">{project.role}</p>
           {project.collaboration ? <p className="mt-5 font-mono text-[10px] leading-5 text-dim">{project.collaboration}</p> : null}
+          {project.links?.length ? (
+            <div className="mt-5 flex flex-wrap gap-4">
+              {project.links.map((link) => (
+                <a className="inline-flex min-h-11 items-center font-mono text-[11px] text-signal underline-offset-4 hover:underline" href={link.href} key={link.href} {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  {link.label} ↗
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
         <div>
           <p className="font-mono text-[10px] tracking-[0.08em] text-dim uppercase">Core technologies</p>

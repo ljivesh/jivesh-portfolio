@@ -41,6 +41,7 @@ export type Project = {
   technologies: string[];
   architecture: string[];
   sections: ProjectSection[];
+  links?: ContactLink[];
 };
 
 export const identity = {
@@ -528,6 +529,68 @@ export const projects: Project[] = [
         paragraphs: [
           "The Income Tax, GST and TDS backends each read their prompts from per-workflow configs. I built an LLM Management page in the internal dashboard to browse and edit them. It checks the prompt and its required variables, saves to S3 and can reload the ECS service. I also added structured logs (workflow, config version, model, prompts) right before the model call in three AI workflows.",
           "I also wrote a Claude Code /bugfix command that ended up in 12 repos. You give it a Zoho issue and it walks through tracing the code, reproducing the bug, finding the root cause, fixing and testing locally, and preparing the PR, using Zoho MCPs, Claude in Chrome and the GitHub CLI. It stops for approval before doing anything external, masks customer identifiers, never runs DML or DDL on remote databases, and sends architecture or business-rule questions to a person.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "planetary-defense",
+    number: "07",
+    title: "Planetary Defense",
+    category: "Side project · Go + React",
+    summary:
+      "A dashboard for near-Earth asteroids built on NASA/JPL's public APIs: upcoming close approaches, the Sentry impact-risk list, fireball reports and a 3D orbit viewer for any object.",
+    role:
+      "My own project. I built the Go API, the React frontend and the tests, and wrote up the design decisions in the README.",
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/ljivesh/planetary-defense", external: true },
+    ],
+    coreTechnologies: ["Go", "React", "TypeScript", "Playwright"],
+    technologies: [
+      "Go",
+      "chi",
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "TanStack Query",
+      "zod",
+      "React Three Fiber",
+      "Tailwind CSS",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions",
+    ],
+    architecture: [
+      "JPL APIs",
+      "Go client + cache",
+      "Typed JSON API",
+      "zod at the edge",
+      "React dashboard",
+      "3D orbit viewer",
+    ],
+    sections: [
+      {
+        eyebrow: "Backend",
+        title: "A small Go API in front of JPL",
+        paragraphs: [
+          "JPL's APIs return column-oriented arrays of strings. The Go service turns them into typed JSON, caches responses so the dashboard doesn't hammer NASA, and coalesces identical requests so a burst of users triggers one upstream call.",
+        ],
+      },
+      {
+        eyebrow: "Frontend",
+        title: "Dashboard and orbit viewer",
+        paragraphs: [
+          "The React app validates every response with zod, so a change on JPL's side shows up as a clear error instead of a broken page. Object pages draw the orbit in 3D from its orbital elements.",
+        ],
+      },
+      {
+        eyebrow: "Testing",
+        title: "Three layers of tests in CI",
+        bullets: [
+          "Go unit and handler tests with the race detector, against recorded JPL fixtures.",
+          "Vitest for formatting and orbital math.",
+          "Playwright end-to-end tests that run the real stack against a fake JPL server, so they work offline.",
+          "All of it runs in GitHub Actions on every push.",
         ],
       },
     ],
