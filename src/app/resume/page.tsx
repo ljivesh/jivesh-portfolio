@@ -17,7 +17,7 @@ const roles = [
     location: "Jaipur, Rajasthan",
     period: "Aug 2026 to Oct 2026",
     bullets: [
-      "Fixed Income Tax, GST, and TDS workflows across Go, React, and desktop connectors; improved filing, imports, reconciliation, and portal sync while reducing customer-matching memory from 534 MB to 55 MB.",
+      "Fixed Income Tax, GST, and TDS workflows across Go, React, and desktop connectors; improved filing, imports, reconciliation, and portal sync.",
       "Added an internal LLM Management module for cross-product prompt configuration, and developed a Claude Code /bugfix workflow integrating Zoho MCPs, Claude in Chrome, and GitHub CLI to guide issues from diagnosis to tested PRs with human approval and data safeguards; added to 12 repositories.",
     ],
   },
